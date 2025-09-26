@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>💖 Birthday page</title>
+  <style>
+    :root{
+      --bg:#0f1020;
+      --card: rgba(255,255,255,.08);
+      --glass: rgba(255,255,255,.15);
+      --text:#f7f7fb;
+      --accent1:#ff6ec7;
+      --accent2:#7ee8fa;
+      --accent3:#fcd34d;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 20% 10%, #1b1d39, #0c0d1a 70%), #0c0d1a;
+      overflow:hidden;
+    }
+
+    /* Centered layout */
+    .wrap{
+      position:fixed; inset:0; display:grid; place-items:center; padding:24px;
+    }
+body{
+  font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color:var(--text);
+
+  
+  background-image: 
+   url('sharon-6.gif'),
+   
+   url('sharon.jpeg');
+   background-position: 
+   left center,
+   right center;
+   background-repeat: 
+   no-repeat,
+   no-repeat
+   no-repeat;
+    background-size:
+    600px auto,
+     450px auto;
+
+  overflow: hidden;
+}
+
+
+    /* Ask screen */
+    .card{
+      width:min(560px, 96vw);
+      padding:28px;
+      background: linear-gradient(145deg,purple, rgba(255,255,255,.06));
+      border:1px solid purple;
+      border-radius:24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.45), inset 0 0 60px rgba(255,255,255,.05);
+      backdrop-filter: blur(12px);
+      text-align:center;
+      animation: pop .7s cubic-bezier(.2,.75,.25,1);
+    }
+    @keyframes pop{from{transform:scale(.96); opacity:0}to{transform:scale(1); opacity:1}}
+
+    h1{margin:.2em 0 .4em;font-size:clamp(28px, 5vw, 42px);font-weight:800;letter-spacing:.4px}
+    p{opacity:.85;margin:.2em 0 1.2em}
+
+    .field{
+      display:flex; gap:10px; align-items:center; justify-content:center; width:100%;
+    }
+    input[type="text"]{
+      flex:1; min-width:0; padding:16px 18px; font-size:18px; border-radius:14px; border:1px solid rgba(255,255,255,.25); color:var(--text);
+      background:rgba(0,0,0,.25); outline:none; transition:border .2s, box-shadow .2s;
+    }
+    input[type="text"]:focus{border-color:var(--accent2); box-shadow:0 0 0 4px rgba(126,232,250,.18)}
+    button{
+      padding:14px 18px; font-size:16px; border-radius:14px; border:0; color:#0b1020; font-weight:700; cursor:pointer;
+      background: linear-gradient(135deg, var(--accent2), var(--accent1));
+      box-shadow: 0 10px 24px rgba(126,232,250,.25), 0 6px 18px rgba(255,110,199,.18);
+      transition: transform .05s ease, filter .2s ease;
+    }
+    button:active{transform:translateY(1px)}
+
+    /* Show screen */
+    #show[hidden]{display:none}
+    #show{position:fixed; inset:0}
+
+    /* Canvas for confetti */
+    #confetti{position:absolute; inset:0; width:100%; height:100%; display:block}
+
+    /* Giant love message */
+    .msg{
+      position:relative; z-index:2; height:100%; display:grid; place-items:center; padding:24px;
+      text-align:center;
+    }
+    .msg-inner{max-width: 1000px}
+    .to{opacity:.9; font-size:clamp(18px, 2.8vw, 26px)}
+    .love{
+      margin:.1em 0 .2em;
+      font-size: clamp(48px, 10vw, 160px);
+      line-height: .95;
+      font-weight: 900;
+      letter-spacing: .5px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent1));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      text-shadow: 0 10px 40px blueviolet;
+    }
+    .sub{opacity:.92; font-size:clamp(18px, 3vw, 28px)}
+    .toolbar{margin-top:18px}
+    .ghost{
+      background:transparent; color:var(--text); border:1px solid purple;
+      box-shadow:none;
+    }
+
+    /* Emoji rain */
+    .emoji-layer{position:absolute; inset:0; overflow:hidden; pointer-events:none}
+    .emoji{position:absolute; top:-3rem; font-size:clamp(22px, 4vw, 40px); will-change: transform, opacity; animation: fall linear forwards;}
+    @keyframes fall{
+      0%{transform:translateY(-10vh) rotate(0deg); opacity:0}
+      10%{opacity:1}
+      100%{transform:translateY(110vh) rotate(360deg); opacity:0}
+    }
+
+    footer {
+  text-align: center;           /* center the text */
+  padding: 16px 0;              /* vertical space */
+  background-color: #0f1020;    /* dark background (match your theme) */
+  color: #f7f7fb;               /* light text color */
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  border-top: 10px solid rgba(255,255,255,0.15); /* subtle top border */
+  position: fixed;              /* keeps it at bottom of viewport */
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+
+  </style>
+</head>
+<body>
+  <div class="wrap" id="ask">
+    <div class="card">
+      <h1>Your name babygirl? 💞</h1>
+      <p>Type it below and unleash a shower of love from KUSH🫰!</p>
+      <form id="nameForm" class="field" autocomplete="off">
+        <input id="nameInput" type="text" placeholder="e.g., Qin Ai De" required maxlength="40" />
+        <button type="submit">Show the Love</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="show" hidden>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <div class="emoji-layer" id="emojiLayer" aria-hidden="true"></div>
+
+    <div class="msg">
+      <div class="msg-inner">
+        <div class="to" id="dear">Dear <span id="gf">You</span>,</div>
+        <div class="love" id="love">HAPPY 22 <sup>nd</sup> BIRTHDAY, BABE I LOVE YOU</div>
+        <div class="sub">Forever & always 🥰</div>
+        <div class="toolbar">  
+        </div>
+      </div>
+    </div>
+  </div>
+  <audio src="happy-birthday.mp3" autoplay></audio>
+
+<button id="playSong">🎶 Play Birthday Song</button>
+
+  <script>
+    const ask = document.getElementById('ask');
+    const show = document.getElementById('show');
+    const gfEl = document.getElementById('gf');
+    const nameForm = document.getElementById('nameForm');
+    const nameInput = document.getElementById('nameInput');
+    const againBtn = document.getElementById('again');
+    const confettiCanvas = document.getElementById('confetti');
+    const emojiLayer = document.getElementById('emojiLayer');
+
+    // --- Helpers ---
+    function niceName(str){
+      return str.trim()
+        .replace(/\s+/g,' ')
+        .split(' ')
+        .map(s => s ? s[0].toUpperCase() + s.slice(1).toLowerCase() : s)
+        .join(' ');
+    }
+
+    // --- Emoji Rain ---
+    const EMOJIS = ['💖','💘','💝','💗','💓','💞','💕','🎂','shazzy','🎉','🎊','💐','🌟','🥰','😍','🥂','🫶','22'];
+    let emojiTimer;
+    function startEmojiRain(){
+      stopEmojiRain();
+      const spawn = () => {
+        for(let i=0;i<8;i++) addEmoji();
+      };
+      spawn();
+      emojiTimer = setInterval(spawn, 800);
+    }
+    function stopEmojiRain(){
+      clearInterval(emojiTimer);
+      emojiLayer.innerHTML='';
+    }
+    function addEmoji(){
+      const e = document.createElement('div');
+      e.className = 'emoji';
+      e.textContent = EMOJIS[Math.floor(Math.random()*EMOJIS.length)];
+      const left = Math.random()*100; // vw
+      const dur = 5 + Math.random()*5; // 5-10s
+      const delay = Math.random()*1.2;
+      e.style.left = left + 'vw';
+      e.style.animationDuration = dur + 's';
+      e.style.animationDelay = delay + 's';
+      emojiLayer.appendChild(e);
+      setTimeout(()=> e.remove(), (dur+delay)*1000 + 1000);
+    }
+
+    // --- Confetti ---
+    const ctx = confettiCanvas.getContext('2d');
+    let particles = [], rafId, lastTime;
+    const COLORS = ['#ff6ec7','#7ee8fa','#fcd34d','#34d399','#60a5fa','#f472b6'];
+    function resize(){
+      confettiCanvas.width = window.innerWidth * devicePixelRatio;
+      confettiCanvas.height = window.innerHeight * devicePixelRatio;
+      ctx.scale(devicePixelRatio, devicePixelRatio);
+    }
+    window.addEventListener('resize', resize);
+
+    function spawnConfetti(count=250){
+      particles = [];
+      const w = window.innerWidth;
+      for(let i=0;i<count;i++){
+        particles.push({
+          x: Math.random()*w,
+          y: -10 - Math.random()*window.innerHeight*0.5,
+          vx: (Math.random()-0.5)*2,
+          vy: 2 + Math.random()*4,
+          size: 4 + Math.random()*8,
+          rot: Math.random()*Math.PI,
+          vr: (Math.random()-0.5)*0.3,
+          color: COLORS[Math.floor(Math.random()*COLORS.length)],
+          shape: Math.random()<.5 ? 'rect' : 'circle',
+        });
+      }
+    }
+
+    function tick(ts){
+      if(!lastTime) lastTime = ts; const dt = Math.min(32, ts - lastTime); lastTime = ts;
+      const w = window.innerWidth, h = window.innerHeight;
+      ctx.clearRect(0,0,w,h);
+      particles.forEach(p =>{
+        p.vy += 0.015*dt; // gravity
+        p.x += p.vx * dt/16;
+        p.y += p.vy * dt/16;
+        p.rot += p.vr * dt/16;
+        // draw
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        if(p.shape==='rect'){
+          ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.6);
+        }else{
+          ctx.beginPath(); ctx.arc(0,0,p.size/2,0,Math.PI*2); ctx.fill();
+        }
+        ctx.restore();
+      });
+      particles = particles.filter(p => p.y < h + 40);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function startConfetti(){
+      cancelAnimationFrame(rafId);
+      resize();
+      spawnConfetti(380);
+      lastTime = undefined;
+      rafId = requestAnimationFrame(tick);
+      // gentle bursts
+      let bursts = 0;
+      const burstInt = setInterval(()=>{
+        spawnConfetti(140);
+        if(++bursts>4) clearInterval(burstInt);
+      }, 1200);
+    }
+
+    function stopConfetti(){
+      cancelAnimationFrame(rafId);
+      ctx.clearRect(0,0,confettiCanvas.width, confettiCanvas.height);
+      particles=[];
+    }
+
+    // --- Flow ---
+    nameForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const raw = nameInput.value;
+      const name = niceName(raw);
+      if(!name){
+        nameInput.focus();
+        return;
+      }
+      gfEl.textContent = name;
+      ask.hidden = true; show.hidden = false;
+      startConfetti();
+      startEmojiRain();
+    });
+
+    againBtn.addEventListener('click', ()=>{
+      stopConfetti();
+      stopEmojiRain();
+      show.hidden = true; ask.hidden = false;
+      nameInput.focus(); nameInput.select();
+    });
+
+    // Focus input on load
+    window.addEventListener('load', ()=> nameInput.focus());
+
+     document.getElementById('playSong').addEventListener('click', () => {
+    const song = document.getElementById('birthdaySong');
+    song.play();
+  });
+    
+  </script>
+</body>
+</html>
